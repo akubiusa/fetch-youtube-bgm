@@ -566,6 +566,8 @@ export function downloadVideo(videoId: string): DownloadResult {
 /**
  * yt-dlp でダウンロードせずに動画のメタデータ(再生時間・概算ファイルサイズ)を取得する
  *
+ * 実際にダウンロードする音声フォーマット (`-f ba`) の値を返す。映像込みの既定フォーマットでは映像側の構成によって概算サイズが変動し、変更なしの動画を誤検知するため使わない
+ *
  * @param videoId 動画 ID
  * @returns 取得できたメタデータ。コマンド自体が失敗した場合は null
  */
@@ -579,6 +581,8 @@ export async function getVideoMetadata(
     '--ignore-config',
     ...(httpsProxy ? ['--proxy', httpsProxy] : []),
     '--skip-download',
+    '-f',
+    'ba',
     '--add-header',
     'Accept-Language:ja-JP',
     '--print',
